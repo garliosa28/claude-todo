@@ -4,45 +4,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Todo Uygulaması</title>
+  <meta name="theme-color" content="#000000">
   <style>
+    :root { color-scheme: dark; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Segoe UI', sans-serif;
-      background: #f0f2f5;
+      background: #000;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       padding: 40px 16px;
+      color: #e6e6ef;
     }
 
     .container {
-      background: #fff;
+      background: #14141c;
+      border: 1px solid #26263a;
       border-radius: 16px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
       padding: 36px 32px;
       width: 100%;
       max-width: 480px;
     }
 
-    h1 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 6px; letter-spacing: -0.5px; }
-    .subtitle { color: #999; font-size: 0.9rem; margin-bottom: 24px; }
+    h1 { font-size: 1.8rem; color: #f3f3fa; margin-bottom: 6px; letter-spacing: -0.5px; }
+    .subtitle { color: #8a8aa0; font-size: 0.9rem; margin-bottom: 24px; }
 
     .tabs { display: flex; gap: 8px; margin-bottom: 22px; }
     .tabs button {
-      flex: 1; padding: 10px; border: 2px solid #e0e0e0; border-radius: 10px;
-      background: #fff; color: #555; cursor: pointer; font-size: 0.95rem;
+      flex: 1; padding: 10px; border: 2px solid #2c2c42; border-radius: 10px;
+      background: #1b1b27; color: #b8b8cc; cursor: pointer; font-size: 0.95rem;
       transition: all 0.15s;
     }
     .tabs button.active { background: #6c63ff; border-color: #6c63ff; color: #fff; font-weight: 600; }
 
-    label { display: block; font-size: 0.85rem; color: #666; margin-bottom: 6px; margin-top: 14px; }
+    label { display: block; font-size: 0.85rem; color: #9a9ab0; margin-bottom: 6px; margin-top: 14px; }
 
     input[type="email"], input[type="password"], input[type="text"] {
-      width: 100%; padding: 12px 16px; border: 2px solid #e0e0e0;
+      width: 100%; padding: 12px 16px; border: 2px solid #2c2c42;
       border-radius: 10px; font-size: 1rem; outline: none; transition: border-color 0.2s;
+      background: #1b1b27; color: #f0f0f7;
     }
+    input::placeholder { color: #6a6a82; }
     input:focus { border-color: #6c63ff; }
 
     .otp-input {
@@ -63,20 +69,20 @@
     }
 
     .msg { font-size: 0.85rem; padding: 10px 14px; border-radius: 8px; margin-top: 16px; display: none; }
-    .msg.error { display: block; background: #fdecea; color: #c0392b; }
-    .msg.ok { display: block; background: #eafaf1; color: #1e8449; }
-    .msg.info { display: block; background: #f0f0ff; color: #6c63ff; }
+    .msg.error { display: block; background: #3a1d1d; color: #ff8a80; }
+    .msg.ok { display: block; background: #16331f; color: #6ee7a0; }
+    .msg.info { display: block; background: #1e1e3a; color: #a5a0ff; }
 
     .hidden { display: none !important; }
 
     /* Todo */
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .topbar .user { font-size: 0.82rem; color: #999; }
+    .topbar .user { font-size: 0.82rem; color: #8a8aa0; }
     .logout-btn {
-      background: none; border: 2px solid #e0e0e0; border-radius: 8px;
-      padding: 6px 12px; color: #666; cursor: pointer; font-size: 0.82rem; transition: all 0.15s;
+      background: none; border: 2px solid #2c2c42; border-radius: 8px;
+      padding: 6px 12px; color: #b8b8cc; cursor: pointer; font-size: 0.82rem; transition: all 0.15s;
     }
-    .logout-btn:hover { border-color: #e74c3c; color: #e74c3c; }
+    .logout-btn:hover { border-color: #e74c3c; color: #ff6b5b; }
 
     .input-row { display: flex; gap: 8px; margin-bottom: 28px; }
     .input-row input { flex: 1; }
@@ -88,35 +94,35 @@
 
     .filters { display: flex; gap: 8px; margin-bottom: 20px; }
     .filters button {
-      flex: 1; padding: 8px; border: 2px solid #e0e0e0; border-radius: 8px;
-      background: #fff; color: #555; cursor: pointer; font-size: 0.88rem; transition: all 0.15s;
+      flex: 1; padding: 8px; border: 2px solid #2c2c42; border-radius: 8px;
+      background: #1b1b27; color: #b8b8cc; cursor: pointer; font-size: 0.88rem; transition: all 0.15s;
     }
     .filters button.active { background: #6c63ff; border-color: #6c63ff; color: #fff; font-weight: 600; }
 
     ul { list-style: none; }
     li {
       display: flex; align-items: center; gap: 12px; padding: 13px 12px;
-      border-radius: 10px; margin-bottom: 8px; background: #f8f8ff; transition: background 0.15s;
+      border-radius: 10px; margin-bottom: 8px; background: #1b1b27; transition: background 0.15s;
     }
-    li:hover { background: #ededff; }
-    li.done .todo-text { text-decoration: line-through; color: #aaa; }
+    li:hover { background: #23233a; }
+    li.done .todo-text { text-decoration: line-through; color: #5f5f74; }
     li input[type="checkbox"] { width: 18px; height: 18px; accent-color: #6c63ff; cursor: pointer; flex-shrink: 0; }
-    .todo-text { flex: 1; font-size: 1rem; color: #333; word-break: break-word; }
+    .todo-text { flex: 1; font-size: 1rem; color: #e6e6ef; word-break: break-word; }
     .delete-btn {
-      background: none; border: none; color: #ccc; font-size: 1.1rem; cursor: pointer;
+      background: none; border: none; color: #55556c; font-size: 1.1rem; cursor: pointer;
       padding: 2px 6px; border-radius: 6px; transition: color 0.15s, background 0.15s; flex-shrink: 0;
     }
-    .delete-btn:hover { color: #e74c3c; background: #fdecea; }
-    .empty { text-align: center; color: #bbb; font-size: 0.95rem; padding: 24px 0; }
+    .delete-btn:hover { color: #ff6b5b; background: #3a1d1d; }
+    .empty { text-align: center; color: #6a6a82; font-size: 0.95rem; padding: 24px 0; }
     .footer {
       margin-top: 20px; display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.85rem; color: #999;
+      font-size: 0.85rem; color: #8a8aa0;
     }
     .clear-btn {
-      background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 0.85rem;
+      background: none; border: none; color: #ff6b5b; cursor: pointer; font-size: 0.85rem;
       padding: 4px 8px; border-radius: 6px; transition: background 0.15s;
     }
-    .clear-btn:hover { background: #fdecea; }
+    .clear-btn:hover { background: #3a1d1d; }
   </style>
 </head>
 <body>
