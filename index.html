@@ -26,99 +26,163 @@
       max-width: 480px;
     }
 
-    h1 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 24px; letter-spacing: -0.5px; }
+    h1 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 6px; letter-spacing: -0.5px; }
+    .subtitle { color: #999; font-size: 0.9rem; margin-bottom: 24px; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 22px; }
+    .tabs button {
+      flex: 1; padding: 10px; border: 2px solid #e0e0e0; border-radius: 10px;
+      background: #fff; color: #555; cursor: pointer; font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+    .tabs button.active { background: #6c63ff; border-color: #6c63ff; color: #fff; font-weight: 600; }
+
+    label { display: block; font-size: 0.85rem; color: #666; margin-bottom: 6px; margin-top: 14px; }
+
+    input[type="email"], input[type="password"], input[type="text"] {
+      width: 100%; padding: 12px 16px; border: 2px solid #e0e0e0;
+      border-radius: 10px; font-size: 1rem; outline: none; transition: border-color 0.2s;
+    }
+    input:focus { border-color: #6c63ff; }
+
+    .otp-input {
+      letter-spacing: 12px; text-align: center; font-size: 1.5rem; font-weight: bold;
+    }
+
+    .primary-btn {
+      width: 100%; margin-top: 20px; padding: 13px; background: #6c63ff; color: #fff;
+      border: none; border-radius: 10px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .primary-btn:hover { background: #574fd6; }
+    .primary-btn:disabled { background: #b8b4ee; cursor: not-allowed; }
+
+    .link-btn {
+      background: none; border: none; color: #6c63ff; cursor: pointer;
+      font-size: 0.85rem; margin-top: 14px; text-decoration: underline;
+    }
+
+    .msg { font-size: 0.85rem; padding: 10px 14px; border-radius: 8px; margin-top: 16px; display: none; }
+    .msg.error { display: block; background: #fdecea; color: #c0392b; }
+    .msg.ok { display: block; background: #eafaf1; color: #1e8449; }
+    .msg.info { display: block; background: #f0f0ff; color: #6c63ff; }
+
+    .hidden { display: none !important; }
+
+    /* Todo */
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .topbar .user { font-size: 0.82rem; color: #999; }
+    .logout-btn {
+      background: none; border: 2px solid #e0e0e0; border-radius: 8px;
+      padding: 6px 12px; color: #666; cursor: pointer; font-size: 0.82rem; transition: all 0.15s;
+    }
+    .logout-btn:hover { border-color: #e74c3c; color: #e74c3c; }
 
     .input-row { display: flex; gap: 8px; margin-bottom: 28px; }
-
-    .input-row input {
-      flex: 1; padding: 12px 16px;
-      border: 2px solid #e0e0e0; border-radius: 10px;
-      font-size: 1rem; outline: none; transition: border-color 0.2s;
-    }
-    .input-row input:focus { border-color: #6c63ff; }
-
+    .input-row input { flex: 1; }
     .input-row button {
-      padding: 12px 20px; background: #6c63ff; color: #fff;
-      border: none; border-radius: 10px; font-size: 1.3rem;
-      cursor: pointer; transition: background 0.2s;
+      padding: 12px 20px; background: #6c63ff; color: #fff; border: none;
+      border-radius: 10px; font-size: 1.3rem; cursor: pointer; transition: background 0.2s;
     }
     .input-row button:hover { background: #574fd6; }
 
     .filters { display: flex; gap: 8px; margin-bottom: 20px; }
     .filters button {
-      flex: 1; padding: 8px; border: 2px solid #e0e0e0;
-      border-radius: 8px; background: #fff; color: #555;
-      cursor: pointer; font-size: 0.88rem; transition: all 0.15s;
+      flex: 1; padding: 8px; border: 2px solid #e0e0e0; border-radius: 8px;
+      background: #fff; color: #555; cursor: pointer; font-size: 0.88rem; transition: all 0.15s;
     }
-    .filters button.active {
-      background: #6c63ff; border-color: #6c63ff; color: #fff; font-weight: 600;
-    }
+    .filters button.active { background: #6c63ff; border-color: #6c63ff; color: #fff; font-weight: 600; }
 
     ul { list-style: none; }
-
     li {
-      display: flex; align-items: center; gap: 12px;
-      padding: 13px 12px; border-radius: 10px; margin-bottom: 8px;
-      background: #f8f8ff; transition: background 0.15s;
+      display: flex; align-items: center; gap: 12px; padding: 13px 12px;
+      border-radius: 10px; margin-bottom: 8px; background: #f8f8ff; transition: background 0.15s;
     }
     li:hover { background: #ededff; }
     li.done .todo-text { text-decoration: line-through; color: #aaa; }
-
-    li input[type="checkbox"] {
-      width: 18px; height: 18px; accent-color: #6c63ff;
-      cursor: pointer; flex-shrink: 0;
-    }
-
+    li input[type="checkbox"] { width: 18px; height: 18px; accent-color: #6c63ff; cursor: pointer; flex-shrink: 0; }
     .todo-text { flex: 1; font-size: 1rem; color: #333; word-break: break-word; }
-
     .delete-btn {
-      background: none; border: none; color: #ccc; font-size: 1.1rem;
-      cursor: pointer; padding: 2px 6px; border-radius: 6px;
-      transition: color 0.15s, background 0.15s; flex-shrink: 0;
+      background: none; border: none; color: #ccc; font-size: 1.1rem; cursor: pointer;
+      padding: 2px 6px; border-radius: 6px; transition: color 0.15s, background 0.15s; flex-shrink: 0;
     }
     .delete-btn:hover { color: #e74c3c; background: #fdecea; }
-
     .empty { text-align: center; color: #bbb; font-size: 0.95rem; padding: 24px 0; }
-
     .footer {
-      margin-top: 20px; display: flex; justify-content: space-between;
-      align-items: center; font-size: 0.85rem; color: #999;
+      margin-top: 20px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.85rem; color: #999;
     }
-
     .clear-btn {
-      background: none; border: none; color: #e74c3c;
-      cursor: pointer; font-size: 0.85rem; padding: 4px 8px;
-      border-radius: 6px; transition: background 0.15s;
+      background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 0.85rem;
+      padding: 4px 8px; border-radius: 6px; transition: background 0.15s;
     }
     .clear-btn:hover { background: #fdecea; }
-
-    .status {
-      font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;
-      margin-bottom: 16px; display: none;
-    }
-    .status.error { display: block; background: #fdecea; color: #c0392b; }
-    .status.loading { display: block; background: #f0f0ff; color: #6c63ff; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Yapılacaklar</h1>
-    <div class="status" id="status"></div>
-    <div class="input-row">
-      <input type="text" id="todoInput" placeholder="Yeni görev ekle..." maxlength="120">
-      <button id="addBtn" title="Ekle">+</button>
+
+    <!-- AUTH: KAYIT / GİRİŞ -->
+    <div id="authView">
+      <h1>Yapılacaklar</h1>
+      <p class="subtitle">Devam etmek için giriş yapın veya kayıt olun</p>
+
+      <div class="tabs">
+        <button id="tabLogin" class="active">Giriş Yap</button>
+        <button id="tabSignup">Kayıt Ol</button>
+      </div>
+
+      <div id="authForm">
+        <label for="email">E-posta</label>
+        <input type="email" id="email" placeholder="ornek@eposta.com" autocomplete="email">
+        <label for="password">Şifre</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+        <button class="primary-btn" id="authSubmit">Giriş Yap</button>
+      </div>
+
+      <div id="authMsg" class="msg"></div>
     </div>
-    <div class="filters">
-      <button class="active" data-filter="all">Tümü</button>
-      <button data-filter="active">Aktif</button>
-      <button data-filter="done">Tamamlanan</button>
+
+    <!-- OTP DOĞRULAMA -->
+    <div id="otpView" class="hidden">
+      <h1>E-posta Doğrulama</h1>
+      <p class="subtitle"><span id="otpEmailLabel"></span> adresine gönderilen 8 haneli kodu girin</p>
+      <label for="otpCode">Doğrulama kodu</label>
+      <input type="text" id="otpCode" class="otp-input" maxlength="8" inputmode="numeric" placeholder="--------">
+      <button class="primary-btn" id="otpSubmit">Doğrula ve Giriş Yap</button>
+      <button class="link-btn" id="otpResend">Kodu tekrar gönder</button>
+      <button class="link-btn" id="otpBack" style="margin-left:12px;">Geri dön</button>
+      <div id="otpMsg" class="msg"></div>
     </div>
-    <ul id="todoList"></ul>
-    <p class="empty" id="emptyMsg" style="display:none">Görev yok.</p>
-    <div class="footer">
-      <span id="countLabel"></span>
-      <button class="clear-btn" id="clearDone">Tamamlananları sil</button>
+
+    <!-- TODO UYGULAMASI -->
+    <div id="appView" class="hidden">
+      <div class="topbar">
+        <div>
+          <h1>Yapılacaklar</h1>
+          <span class="user" id="userEmail"></span>
+        </div>
+        <button class="logout-btn" id="logoutBtn">Çıkış</button>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="todoInput" placeholder="Yeni görev ekle..." maxlength="120">
+        <button id="addBtn" title="Ekle">+</button>
+      </div>
+      <div class="filters">
+        <button class="active" data-filter="all">Tümü</button>
+        <button data-filter="active">Aktif</button>
+        <button data-filter="done">Tamamlanan</button>
+      </div>
+      <ul id="todoList"></ul>
+      <p class="empty" id="emptyMsg" style="display:none">Görev yok.</p>
+      <div class="footer">
+        <span id="countLabel"></span>
+        <button class="clear-btn" id="clearDone">Tamamlananları sil</button>
+      </div>
+      <div id="appMsg" class="msg"></div>
     </div>
+
   </div>
 
   <script type="module">
@@ -129,6 +193,126 @@
 
     const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 
+    // --- Görünüm yönetimi ---
+    const authView = document.getElementById('authView')
+    const otpView = document.getElementById('otpView')
+    const appView = document.getElementById('appView')
+
+    function show(view) {
+      authView.classList.add('hidden')
+      otpView.classList.add('hidden')
+      appView.classList.add('hidden')
+      view.classList.remove('hidden')
+    }
+
+    function setMsg(el, text, type) {
+      el.textContent = text
+      el.className = type ? `msg ${type}` : 'msg'
+    }
+
+    // --- AUTH ---
+    let mode = 'login' // 'login' | 'signup'
+    let pendingEmail = ''
+
+    const tabLogin = document.getElementById('tabLogin')
+    const tabSignup = document.getElementById('tabSignup')
+    const emailEl = document.getElementById('email')
+    const passwordEl = document.getElementById('password')
+    const authSubmit = document.getElementById('authSubmit')
+    const authMsg = document.getElementById('authMsg')
+
+    function setMode(m) {
+      mode = m
+      tabLogin.classList.toggle('active', m === 'login')
+      tabSignup.classList.toggle('active', m === 'signup')
+      authSubmit.textContent = m === 'login' ? 'Giriş Yap' : 'Kayıt Ol'
+      passwordEl.autocomplete = m === 'login' ? 'current-password' : 'new-password'
+      setMsg(authMsg, '', null)
+    }
+    tabLogin.addEventListener('click', () => setMode('login'))
+    tabSignup.addEventListener('click', () => setMode('signup'))
+
+    authSubmit.addEventListener('click', async () => {
+      const email = emailEl.value.trim()
+      const password = passwordEl.value
+      if (!email || !password) { setMsg(authMsg, 'E-posta ve şifre gerekli.', 'error'); return }
+      if (password.length < 6) { setMsg(authMsg, 'Şifre en az 6 karakter olmalı.', 'error'); return }
+
+      authSubmit.disabled = true
+      try {
+        if (mode === 'signup') {
+          const { error } = await db.auth.signUp({ email, password })
+          if (error) { setMsg(authMsg, 'Kayıt hatası: ' + error.message, 'error'); return }
+          pendingEmail = email
+          openOtp(email)
+        } else {
+          const { error } = await db.auth.signInWithPassword({ email, password })
+          if (error) {
+            // E-posta doğrulanmamışsa OTP ekranına yönlendir
+            if (/confirm/i.test(error.message) || /not confirmed/i.test(error.message)) {
+              pendingEmail = email
+              await db.auth.resend({ type: 'signup', email })
+              setMsg(authMsg, '', null)
+              openOtp(email)
+              setMsg(otpMsg, 'Hesabınız henüz doğrulanmamış. Yeni kod gönderildi.', 'info')
+              return
+            }
+            setMsg(authMsg, 'Giriş hatası: ' + error.message, 'error')
+            return
+          }
+          // Başarılı giriş onAuthStateChange ile yakalanır
+        }
+      } finally {
+        authSubmit.disabled = false
+      }
+    })
+
+    // --- OTP ---
+    const otpCode = document.getElementById('otpCode')
+    const otpSubmit = document.getElementById('otpSubmit')
+    const otpMsg = document.getElementById('otpMsg')
+    const otpEmailLabel = document.getElementById('otpEmailLabel')
+
+    function openOtp(email) {
+      otpEmailLabel.textContent = email
+      otpCode.value = ''
+      setMsg(otpMsg, 'Doğrulama kodu e-postanıza gönderildi.', 'info')
+      show(otpView)
+      otpCode.focus()
+    }
+
+    otpCode.addEventListener('input', () => {
+      otpCode.value = otpCode.value.replace(/\D/g, '')
+    })
+
+    otpSubmit.addEventListener('click', async () => {
+      const token = otpCode.value.trim()
+      if (token.length < 6) { setMsg(otpMsg, 'Kodu eksiksiz girin.', 'error'); return }
+      otpSubmit.disabled = true
+      try {
+        const { error } = await db.auth.verifyOtp({ email: pendingEmail, token, type: 'email' })
+        if (error) { setMsg(otpMsg, 'Doğrulama başarısız: ' + error.message, 'error'); return }
+        // Başarılı → onAuthStateChange app'i açar
+      } finally {
+        otpSubmit.disabled = false
+      }
+    })
+
+    document.getElementById('otpResend').addEventListener('click', async () => {
+      const { error } = await db.auth.resend({ type: 'signup', email: pendingEmail })
+      setMsg(otpMsg, error ? ('Gönderilemedi: ' + error.message) : 'Yeni kod gönderildi.', error ? 'error' : 'ok')
+    })
+
+    document.getElementById('otpBack').addEventListener('click', () => {
+      setMode(mode)
+      show(authView)
+    })
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await db.auth.signOut()
+    })
+
+    // --- TODO ---
     let todos = []
     let filter = 'all'
 
@@ -136,23 +320,13 @@
     const list = document.getElementById('todoList')
     const emptyMsg = document.getElementById('emptyMsg')
     const countLabel = document.getElementById('countLabel')
-    const statusEl = document.getElementById('status')
-
-    function showStatus(msg, type = 'loading') {
-      statusEl.textContent = msg
-      statusEl.className = `status ${type}`
-    }
-    function clearStatus() { statusEl.className = 'status' }
+    const appMsg = document.getElementById('appMsg')
 
     async function loadTodos() {
-      showStatus('Yükleniyor...')
-      const { data, error } = await db
-        .from('todos')
-        .select('*')
-        .order('created_at', { ascending: true })
-      if (error) { showStatus('Veri yüklenemedi: ' + error.message, 'error'); return }
+      const { data, error } = await db.from('todos').select('*').order('created_at', { ascending: true })
+      if (error) { setMsg(appMsg, 'Veri yüklenemedi: ' + error.message, 'error'); return }
       todos = data
-      clearStatus()
+      setMsg(appMsg, '', null)
       render()
     }
 
@@ -161,7 +335,6 @@
       const visible = todos.filter(t =>
         filter === 'all' ? true : filter === 'done' ? t.done : !t.done
       )
-
       emptyMsg.style.display = visible.length === 0 ? 'block' : 'none'
 
       visible.forEach(todo => {
@@ -196,21 +369,21 @@
       if (!text) return
       input.value = ''
       const { data, error } = await db.from('todos').insert({ text }).select().single()
-      if (error) { showStatus('Eklenemedi: ' + error.message, 'error'); return }
+      if (error) { setMsg(appMsg, 'Eklenemedi: ' + error.message, 'error'); return }
       todos.push(data)
       render()
     }
 
     async function toggleTodo(todo, done) {
       const { error } = await db.from('todos').update({ done }).eq('id', todo.id)
-      if (error) { showStatus('Güncellenemedi: ' + error.message, 'error'); return }
+      if (error) { setMsg(appMsg, 'Güncellenemedi: ' + error.message, 'error'); return }
       todo.done = done
       render()
     }
 
     async function deleteTodo(id) {
       const { error } = await db.from('todos').delete().eq('id', id)
-      if (error) { showStatus('Silinemedi: ' + error.message, 'error'); return }
+      if (error) { setMsg(appMsg, 'Silinemedi: ' + error.message, 'error'); return }
       todos = todos.filter(t => t.id !== id)
       render()
     }
@@ -231,12 +404,35 @@
       const doneIds = todos.filter(t => t.done).map(t => t.id)
       if (!doneIds.length) return
       const { error } = await db.from('todos').delete().in('id', doneIds)
-      if (error) { showStatus('Silinemedi: ' + error.message, 'error'); return }
+      if (error) { setMsg(appMsg, 'Silinemedi: ' + error.message, 'error'); return }
       todos = todos.filter(t => !t.done)
       render()
     })
 
-    loadTodos()
+    // --- Oturum durumu ---
+    db.auth.onAuthStateChange((event, session) => {
+      if (session && session.user) {
+        document.getElementById('userEmail').textContent = session.user.email
+        show(appView)
+        loadTodos()
+      } else {
+        todos = []
+        passwordEl.value = ''
+        otpCode.value = ''
+        show(authView)
+      }
+    })
+
+    // İlk yükleme: mevcut oturumu kontrol et
+    const { data: { session } } = await db.auth.getSession()
+    if (session && session.user) {
+      document.getElementById('userEmail').textContent = session.user.email
+      show(appView)
+      loadTodos()
+    } else {
+      setMode('login')
+      show(authView)
+    }
   </script>
 </body>
 </html>
